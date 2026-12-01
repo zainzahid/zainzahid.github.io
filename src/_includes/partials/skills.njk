@@ -1,0 +1,20 @@
+{% for group in sections.skills.skill_groups %}
+<div class="skill-group">
+  <h3>{{ group.name }}</h3>
+  <div class="skill-list">
+    {% for skill in group.skills %}
+    {% set icons = skill_icons[skill] %}
+    <span class="skill-item">
+      {% if icons %}
+      <span class="skill-item-icons">
+        {% for icon in icons %}
+        <img src="{{ icon.url }}" alt="" loading="lazy" />
+        {% endfor %}
+      </span>
+      {% endif %}
+      <span>{{ skill }}</span>
+    </span>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}

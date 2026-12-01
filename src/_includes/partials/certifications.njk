@@ -1,0 +1,14 @@
+{% for cert in sections.certifications.certifications %}
+<div class="resume-item">
+  <h4>{{ cert.title }}</h4>
+  <h5>{{ cert.date }}</h5>
+  <h6>
+    <b><em>{{ cert.provider }}</em></b>
+  </h6>
+  {% if cert.link %}
+  <p>
+    <a href="{{ cert.link }}" target="_blank">View Certificate</a>
+  </p>
+  {% endif %}
+</div>
+{% endfor %}

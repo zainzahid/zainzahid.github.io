@@ -1,0 +1,21 @@
+{% for degree in sections.education.degrees %}
+<div class="resume-item">
+  <h4>{{ degree.degree }}</h4>
+  <h5>{{ degree.period }}</h5>
+  <h6>
+    <b><em>{{ degree.institution }}{% if degree.location %} - {{ degree.location }}{% endif %}</em></b>
+  </h6>
+  {% if degree.description %}
+  <p>{{ degree.description }}</p>
+  {% endif %}
+  {% if degree.highlights %}
+  <ul>
+    {% for h in degree.highlights %}
+    <li>
+      <strong>{{ h.name }}:</strong> {{ h.description }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endfor %}

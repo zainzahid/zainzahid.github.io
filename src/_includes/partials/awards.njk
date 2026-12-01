@@ -1,0 +1,14 @@
+{% for award in sections.awards.awards %}
+<div class="resume-item">
+  <h4>{{ award.title }}</h4>
+  <h5>{{ award.date }}</h5>
+  <h6>
+    <b><em>{{ award.organization }}</em></b>
+  </h6>
+  {% if award.link %}
+  <p>
+    <a href="{{ award.link }}" target="_blank">View</a>
+  </p>
+  {% endif %}
+</div>
+{% endfor %}

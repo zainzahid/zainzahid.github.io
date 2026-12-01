@@ -1,7 +1,7 @@
-{{ with .Site.GetPage "/about" }}
+{% set about = sections.about %}
 <header id="header" class="header-tops">
   <div class="container">
-    <h1><a href="index.html">{{ .Site.Params.author }}</a></h1>
+    <h1><a href="index.html">{{ site.author }}</a></h1>
     <h2>
       I'm a
       <span class="typing typing-accent">Full Stack Developer</span>
@@ -9,31 +9,30 @@
 
     <nav class="nav-menu d-none d-lg-block">
       <ul>
-        {{ range .Site.Menus.main }}
-        <li class="{{ if eq .Weight 10 }}active{{ end }}"><a href="{{ .URL }}">{{ .Name }}</a></li>
-        {{ end }}
+        {% for item in site.menu %}
+        <li class="{% if loop.first %}active{% endif %}"><a href="{{ item.url }}">{{ item.name }}</a></li>
+        {% endfor %}
       </ul>
     </nav>
 
     <div class="social-links">
       <a
         target="_blank"
-        href="{{ .Params.social_links.linkedin }}"
+        href="{{ about.social_links.linkedin }}"
         class="linkedin"
         ><i class="bi bi-linkedin"></i
       ></a>
       <a
         target="_blank"
-        href="{{ .Params.social_links.github }}"
+        href="{{ about.social_links.github }}"
         class="github"
         ><i class="bi bi-github"></i
       ></a>
-      {{ if and .Params.social_links.twitter (ne .Params.social_links.twitter "#") }}
-      <a target="_blank" href="{{ .Params.social_links.twitter }}" class="twitter"
+      {% if about.social_links.twitter and about.social_links.twitter != "#" %}
+      <a target="_blank" href="{{ about.social_links.twitter }}" class="twitter"
         ><i class="bi bi-twitter"></i
       ></a>
-      {{ end }}
+      {% endif %}
     </div>
   </div>
 </header>
-{{ end }}

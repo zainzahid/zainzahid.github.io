@@ -1,83 +1,75 @@
 # Zain Zahid's Portfolio Website
 
-[![Deploy Hugo site to Pages](https://github.com/zainzahid/zainzahid.github.io/actions/workflows/hugo.yml/badge.svg)](https://github.com/zainzahid/zainzahid.github.io/actions/workflows/hugo.yml)
+[![Deploy site to Pages](https://github.com/zainzahid/zainzahid.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/zainzahid/zainzahid.github.io/actions/workflows/deploy.yml)
 
-Personal portfolio website built with [Hugo](https://gohugo.io/) - a fast and modern static site generator.
+Personal portfolio website built with [Eleventy](https://www.11ty.dev/) and [Bun](https://bun.sh/).
 
 🌐 **Live Site:** [https://zainzahid.github.io](https://zainzahid.github.io)
 
 ## About
 
-This is the personal portfolio website of Zain Zahid, a Full Stack AI Engineer with over 7 years of experience in diverse work environments. The site showcases experience, skills, education, awards, and certifications.
+This is the personal portfolio website of Zain Zahid, a Full Stack AI Engineer with over 7 years of experience in diverse work environments. The site showcases experience, skills, projects, education, awards, and certifications.
 
 ## Tech Stack
 
-- **Static Site Generator:** Hugo v0.150.0+
-- **Theme:** Custom portfolio theme
+- **Static Site Generator:** Eleventy 3 (Nunjucks templates)
+- **Runtime / Package Manager:** Bun
 - **Deployment:** GitHub Pages with GitHub Actions
 - **Styling:** Custom CSS with Bootstrap 5.1.3 integration
-- **Icons:** Bootstrap Icons, Boxicons
-- **Fonts:** Space Grotesk, Google Fonts
+- **Icons:** Bootstrap Icons
+- **Fonts:** Space Grotesk
 
 ## Development
 
 ### Prerequisites
 
-- [Hugo](https://gohugo.io/installation/) v0.150.0 or later (extended version)
+- [Bun](https://bun.sh/) (version pinned in `package.json` → `packageManager`)
 
-### Local Development
+### Commands
 
 ```bash
-# Start development server
-npm run dev
-# or
-hugo server --buildDrafts --buildFuture
-
-# Build for production
-npm run build
-# or
-hugo --gc --minify
-
-# Preview production build
-npm run preview
-
-# Clean build artifacts
-npm run clean
+bun install        # Install dependencies
+bun run dev        # Dev server with live reload at http://localhost:1313
+bun run build      # Production build into _site/
+bun run clean      # Remove _site/
+bunx serve _site -l 8092     # preview the build
 ```
-
-The development server will be available at `http://localhost:1313`
 
 ## Project Structure
 
 ```
-├── content/           # Markdown content files
-│   ├── awards/        # Awards section
-│   ├── certifications/# Certifications section
-│   ├── education/     # Education section
-│   ├── experience/    # Experience section
-│   └── skills/        # Skills section
-├── themes/portfolio/  # Custom Hugo theme
-│   ├── layouts/       # Template files
-│   └── static/        # Static assets
-├── static/           # Global static files
-│   └── assets/       # Images, fonts, etc.
-├── .github/workflows/# GitHub Actions
-└── hugo.toml         # Hugo configuration
+├── src/
+│   ├── content/          # Section content (Markdown + YAML front matter)
+│   │   ├── about.md
+│   │   ├── experience.md
+│   │   ├── skills.md
+│   │   ├── projects.md
+│   │   ├── education.md
+│   │   ├── awards.md
+│   │   └── certifications.md
+│   ├── _data/
+│   │   ├── site.js           # Site title, URL, author, nav menu
+│   │   ├── sections.js       # Loads src/content/*.md as `sections.<name>`
+│   │   └── skill_icons.yaml  # Icons for skills
+│   ├── _includes/
+│   │   ├── layouts/base.njk  # HTML shell (<head>, vendor CSS/JS)
+│   │   └── partials/         # One partial per section + styles/scripts
+│   ├── assets/           # Images, fonts, favicon (copied as-is)
+│   └── index.njk         # The single page
+├── eleventy.config.js
+└── .github/workflows/deploy.yml
 ```
 
 ## Content Management
 
-Content is managed through Markdown files in the `content/` directory. Each section has its own `_index.md` file:
+All content lives in `src/content/`, one file per section. Edit the YAML front matter
+(between the `---` lines) and the change shows up on the page, e.g.
+`src/content/experience.md` → `sections.experience.jobs`.
 
-- **Experience:** `/content/experience/_index.md`
-- **Skills:** `/content/skills/_index.md`
-- **Education:** `/content/education/_index.md`
-- **Awards:** `/content/awards/_index.md`
-- **Certifications:** `/content/certifications/_index.md`
+Tip: if the build fails with a YAML error, the message points at the exact file and line.
+A common cause is text left outside a quoted string.
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages using GitHub Actions when changes are pushed to the `master` branch. The workflow is defined in `.github/workflows/hugo.yml`.
-
-
-
+Pushing to `master` builds with Bun + Eleventy and deploys to GitHub Pages via
+`.github/workflows/deploy.yml`. The workflow can also be run manually from the Actions tab.

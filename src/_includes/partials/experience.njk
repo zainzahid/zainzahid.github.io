@@ -1,0 +1,14 @@
+{% for job in sections.experience.jobs %}
+<div class="resume-item">
+  <h4>{{ job.title }}</h4>
+  <h5>{{ job.period }}</h5>
+  <h6>
+    <b><em>{{ job.company }}{% if job.location %} - {{ job.location }}{% endif %}</em></b>
+  </h6>
+  <ul>
+    {% for item in job.responsibilities %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}

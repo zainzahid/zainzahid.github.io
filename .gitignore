@@ -1,7 +1,5 @@
-# Hugo build artifacts
-/public/
-/resources/
-.hugo_build.lock
+# Eleventy build output
+/_site/
 
 # dependencies (bun install)
 node_modules

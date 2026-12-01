@@ -1,16 +1,16 @@
 <div class="projects-grid">
-  {{ range $index, $project := .Params.projects }}
+  {% for project in sections.projects.projects %}{% set index = loop.index0 %}
   <article
     class="project-card"
-    data-project-index="{{ $index }}"
+    data-project-index="{{ index }}"
     tabindex="0"
     role="button"
-    aria-label="View {{ $project.name }} project details"
+    aria-label="View {{ project.name }} project details"
   >
-    <div class="project-card-image{{ with $project.image_orientation }} is-{{ . }}{{ end }}">
+    <div class="project-card-image{% if project.image_orientation %} is-{{ project.image_orientation }}{% endif %}">
       <img
-        src="{{ index $project.screenshots 0 | relURL }}"
-        alt="{{ $project.name }} screenshot"
+        src="{{ project.screenshots[0] | relURL }}"
+        alt="{{ project.name }} screenshot"
         loading="lazy"
       />
       <div class="project-card-overlay">
@@ -20,16 +20,16 @@
       </div>
     </div>
     <div class="project-card-body">
-      <h3>{{ $project.name }}</h3>
-      <p>{{ $project.short_description }}</p>
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.short_description }}</p>
       <div class="project-card-tags">
-        {{ range first 4 $project.technologies }}
-        <span class="project-tag">{{ . }}</span>
-        {{ end }}
+        {% for tech in project.technologies.slice(0, 4) %}
+        <span class="project-tag">{{ tech }}</span>
+        {% endfor %}
       </div>
     </div>
   </article>
-  {{ end }}
+  {% endfor %}
 </div>
 
 <div
@@ -51,30 +51,30 @@
         ></button>
       </div>
       <div class="modal-body">
-        {{ range $index, $project := .Params.projects }}
+        {% for project in sections.projects.projects %}{% set index = loop.index0 %}
         <div
-          class="project-modal-panel{{ if eq $index 0 }} active{{ end }}"
-          data-project-panel="{{ $index }}"
-          {{ if ne $index 0 }}hidden{{ end }}
+          class="project-modal-panel{% if index == 0 %} active{% endif %}"
+          data-project-panel="{{ index }}"
+          {% if index != 0 %}hidden{% endif %}
         >
           <div class="project-modal-layout">
             <div class="project-modal-gallery">
               <div
                 class="project-gallery"
-                data-gallery-index="{{ $index }}"
-                data-slide-count="{{ len $project.screenshots }}"
+                data-gallery-index="{{ index }}"
+                data-slide-count="{{ project.screenshots | length }}"
               >
                 <div class="project-gallery-viewport">
-                  {{ range $slideIndex, $screenshot := $project.screenshots }}
-                  <div class="project-gallery-slide{{ if eq $slideIndex 0 }} active{{ end }}{{ with $project.image_orientation }} is-{{ . }}{{ end }}">
+                  {% for screenshot in project.screenshots %}{% set slideIndex = loop.index0 %}
+                  <div class="project-gallery-slide{% if slideIndex == 0 %} active{% endif %}{% if project.image_orientation %} is-{{ project.image_orientation }}{% endif %}">
                     <img
-                      src="{{ $screenshot | relURL }}"
-                      alt="{{ $project.name }} screenshot {{ add $slideIndex 1 }}"
+                      src="{{ screenshot | relURL }}"
+                      alt="{{ project.name }} screenshot {{ slideIndex + 1 }}"
                     />
                   </div>
-                  {{ end }}
+                  {% endfor %}
                 </div>
-                {{ if gt (len $project.screenshots) 1 }}
+                {% if project.screenshots | length > 1 %}
                 <button
                   class="project-gallery-nav project-gallery-prev"
                   type="button"
@@ -89,53 +89,53 @@
                 >
                   <i class="bi bi-chevron-right"></i>
                 </button>
-                {{ end }}
+                {% endif %}
               </div>
-              {{ if gt (len $project.screenshots) 1 }}
+              {% if project.screenshots | length > 1 %}
               <div class="project-modal-thumbs">
-                {{ range $thumbIndex, $screenshot := $project.screenshots }}
+                {% for screenshot in project.screenshots %}{% set thumbIndex = loop.index0 %}
                 <button
                   type="button"
-                  class="project-modal-thumb{{ if eq $thumbIndex 0 }} active{{ end }}{{ with $project.image_orientation }} is-{{ . }}{{ end }}"
-                  data-slide-index="{{ $thumbIndex }}"
-                  aria-label="View screenshot {{ add $thumbIndex 1 }}"
+                  class="project-modal-thumb{% if thumbIndex == 0 %} active{% endif %}{% if project.image_orientation %} is-{{ project.image_orientation }}{% endif %}"
+                  data-slide-index="{{ thumbIndex }}"
+                  aria-label="View screenshot {{ thumbIndex + 1 }}"
                 >
                   <img
-                    src="{{ $screenshot | relURL }}"
-                    alt="{{ $project.name }} screenshot {{ add $thumbIndex 1 }} thumbnail"
+                    src="{{ screenshot | relURL }}"
+                    alt="{{ project.name }} screenshot {{ thumbIndex + 1 }} thumbnail"
                   />
                 </button>
-                {{ end }}
+                {% endfor %}
               </div>
-              {{ end }}
+              {% endif %}
             </div>
             <div class="project-modal-details">
-              <p class="project-modal-description">{{ $project.short_description }}</p>
+              <p class="project-modal-description">{{ project.short_description }}</p>
               <div class="project-modal-tags">
-                {{ range $project.technologies }}
-                <span class="project-tag">{{ . }}</span>
-                {{ end }}
+                {% for tech in project.technologies %}
+                <span class="project-tag">{{ tech }}</span>
+                {% endfor %}
               </div>
               <h4>Key Contributions</h4>
               <ul class="project-modal-highlights">
-                {{ range $project.highlights }}
-                <li>{{ . }}</li>
-                {{ end }}
+                {% for h in project.highlights %}
+                <li>{{ h }}</li>
+                {% endfor %}
               </ul>
-              {{ if $project.url }}
+              {% if project.url %}
               <a
                 class="project-modal-link"
-                href="{{ $project.url }}"
+                href="{{ project.url }}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <i class="bi bi-box-arrow-up-right"></i> Visit Live Site
               </a>
-              {{ end }}
+              {% endif %}
             </div>
           </div>
         </div>
-        {{ end }}
+        {% endfor %}
       </div>
     </div>
   </div>
